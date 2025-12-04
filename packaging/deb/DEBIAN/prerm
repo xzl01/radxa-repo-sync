@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+# Stop and disable timer if running
+if systemctl is-active --quiet sync-mirror.timer; then
+    systemctl stop sync-mirror.timer
+fi
+
+if systemctl is-enabled --quiet sync-mirror.timer 2>/dev/null; then
+    systemctl disable sync-mirror.timer
+fi
+
+exit 0

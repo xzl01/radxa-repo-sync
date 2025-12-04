@@ -1,0 +1,15 @@
+[Unit]
+Description=GitHub Artifacts Sync Mirror
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sync-mirror/sync.sh
+WorkingDirectory=/opt/sync-mirror
+StandardOutput=journal
+StandardError=journal
+
+# Optional: Run as specific user
+# User=mirror
+# Group=mirror

@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+# Reload systemd
+systemctl daemon-reload
+
+# Enable timer (but don't start automatically)
+echo "To enable automatic sync every 8 hours, run:"
+echo "  sudo systemctl enable --now sync-mirror.timer"
+
+exit 0
